@@ -7,8 +7,7 @@ import { expressMiddleware } from '@as-integrations/express5'
 import { initDB, closePool } from './db'
 import { typeDefs } from './graphql/schema'
 import { resolvers } from './graphql/resolvers'
-
-const PORT = process.env.PORT ?? '4000'
+import { PORT } from './constants'
 
 async function startServer(): Promise<void> {
   // 1. Ensure the DB table exists before accepting requests
@@ -16,7 +15,7 @@ async function startServer(): Promise<void> {
 
   const app = express()
 
-  // 2. Build Apollo Server — same pattern as the gql repo
+  // 2. Build Apollo Server
   const apollo = new ApolloServer({ typeDefs, resolvers })
   await apollo.start()
 

@@ -3,7 +3,6 @@ import pg from 'pg'
 const { Pool } = pg
 
 // Singleton pool — shared across all repository calls.
-// Pool size is intentionally small; this service is not high-throughput.
 let pool: pg.Pool | null = null
 
 export function getPool(): pg.Pool {
@@ -16,8 +15,8 @@ export function getPool(): pg.Pool {
     pool = new Pool({
       connectionString,
       max: 10,
-      idleTimeoutMillis: 30_000,
-      connectionTimeoutMillis: 5_000,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 5000,
     })
 
     pool.on('error', (err: Error) => {
